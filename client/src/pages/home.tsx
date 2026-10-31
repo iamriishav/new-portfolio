@@ -9,14 +9,14 @@ import Footer from "@/components/footer";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-background text-foreground antialiased">
+    <div className="relative min-h-svh bg-paper text-ink">
       <Navigation />
       <main>
         <HeroSection />
         <AboutSection />
-        <SkillsSection />
         <ExperienceSection />
         <ProjectsSection />
+        <SkillsSection />
         <ContactSection />
       </main>
       <Footer />

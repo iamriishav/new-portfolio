@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "genre": "modern-minimal",
+  "job": "hire",
+  "draw": "378b71",
+  "shape": "Feature Stack",
+  "theme": "Console",
+  "axes": "dark/grotesk-sans/chromatic-amber",
+  "hero": "Ledge",
+  "nav": "banner over a retracting bar",
+  "footer": "colophon block",
+  "imagery": "the owner portrait (duotone) and 4 product screenshots (true colour)",
+  "photos": [],
+  "entry": "Ledge: the head at the base, the Impact record rising beside it",
+  "fingerprint": "Sticky or pinned|Two-column asymmetric|Hairline|Solid|Tightly cropped to the grid|None",
+  "sections": [
+   "Statement (About: the statement, the portrait pinned beside the profile and fact rows)",
+   "Rows (Experience: a trail on a spine)",
+   "Pinned (Work: a sticky index beside four captures)",
+   "Rows (Skills: six spec rows)",
+   "Form (Contact: the form beside direct contacts)"
+  ],
+  "signature": "the Impact, measured. record: 300+ in the measured face at the headline size, who in amber, the period in cool",
+  "waived": [],
+  "prompt": "hiring portfolio for a senior quality engineer: test automation, regression, experience timeline, side projects, contact; technical, precise, like a well-kept test report",
+  "date": "2026-10-31"
+ }
+]

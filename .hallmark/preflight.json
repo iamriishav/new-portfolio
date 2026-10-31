@@ -1,0 +1,29 @@
+{
+  "scanned": "2026-10-31",
+  "findings": {
+    "fonts": "system SF stack then Inter (tailwind.config.ts L9-17); Inter 300-700 from Google Fonts (client/index.html L28)",
+    "palette": "HSL custom properties, dark-only, blue primary 211 100% 62% (client/src/index.css L10-32); literal gradient washes .aurora .spotlight .text-gradient (client/src/index.css L124-164)",
+    "motion": "framer-motion 11 (package.json L46); Reveal wrapper (client/src/components/reveal.tsx); scroll-linked pinned statement (about-section.tsx L76) and project accordion (projects-section.tsx L188)",
+    "spacing": "Tailwind default scale; --radius 1.25rem (client/src/index.css L31, tailwind.config.ts L19-23)",
+    "framework": "Vite 5 + React 18 + Tailwind 3.4 + shadcn/ui new-york (components.json); wouter routes / and 404 (client/src/App.tsx L12-19); Vercel Analytics and Speed Insights",
+    "product": "portrait 804x1074 (attached_assets/profile_1752401362177.webp); 4 project screenshots 1920x1080 (attached_assets/pro-*.webp); resume PDF (client/public/Rishav_Kumar_Rajak_Resume.pdf)",
+    "brand": "none: text wordmark rishav.dev with gradient .dev (gate 2b), stock blue #2094f3, favicon is a stock 3D avatar",
+    "signals": "no design.md, no .hallmark/brand-spec.md, no Inspo MCP, no TOGETHER_API_KEY"
+  },
+  "preserve": [
+    "every fact, link, handler, field and id",
+    "Getform endpoint and form behaviour",
+    "Tailwind + shadcn token names",
+    "framer-motion as the motion library",
+    "portrait and project screenshots"
+  ],
+  "introduce": [
+    "theme",
+    "type",
+    "shape",
+    "hero",
+    "section compositions",
+    "chrome",
+    "gates, focus and states"
+  ]
+}

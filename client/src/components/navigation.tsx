@@ -1,6 +1,4 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
 
 const NAV_ITEMS = [
   { id: "home", label: "Home" },
@@ -12,11 +10,20 @@ const NAV_ITEMS = [
 
 const RESUME_URL = "/Rishav_Kumar_Rajak_Resume.pdf";
 
+const SOCIAL_LINKS = [
+  { href: "https://github.com/iamriishav", label: "GitHub" },
+  { href: "https://linkedin.com/in/iamriishav", label: "LinkedIn" },
+  { href: "mailto:rajakrishav395@gmail.com", label: "Email" },
+] as const;
+
+type NavMode = "top" | "bar" | "hidden";
+
 export default function Navigation() {
   const [activeSection, setActiveSection] = useState<string>("home");
-  const [scrolled, setScrolled] = useState(false);
+  const [mode, setMode] = useState<NavMode>("top");
   const navigationTargetRef = useRef<string | null>(null);
   const scrollEndTimerRef = useRef<number | null>(null);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
     let raf = 0;
@@ -38,7 +45,12 @@ export default function Navigation() {
     const onScroll = () => {
       if (raf) return;
       raf = window.requestAnimationFrame(() => {
-        setScrolled(window.scrollY > 24);
+        const y = window.scrollY;
+        const delta = y - lastScrollYRef.current;
+        if (y <= 40) setMode("top");
+        else if (delta > 4) setMode("hidden");
+        else if (delta < -4) setMode("bar");
+        lastScrollYRef.current = y;
 
         if (navigationTargetRef.current) {
           if (scrollEndTimerRef.current !== null) {
@@ -87,71 +99,78 @@ export default function Navigation() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "glass" : "border-b border-transparent bg-transparent"
-        }`}
-      role="banner"
-    >
-      <nav
-        aria-label="Primary"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-6 lg:px-8"
-      >
-        <button
-          type="button"
-          onClick={() => scrollToSection("home")}
-          className="text-lg font-semibold tracking-tight text-foreground"
-          aria-label="Go to top"
-        >
-          rishav<span className="text-gradient">.dev</span>
-        </button>
-
-        <ul className="hidden items-center gap-1 md:flex">
-          {NAV_ITEMS.slice(1).map((item) => {
-            const active = activeSection === item.id;
-            return (
-              <li key={item.id}>
-                <button
-                  type="button"
-                  onClick={() => scrollToSection(item.id)}
-                  aria-current={active ? "page" : undefined}
-                  className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${active
-                      ? "text-foreground"
-                      : "text-muted-foreground hover:text-foreground"
-                    }`}
+    <header className="nav" data-mode={mode} role="banner">
+      <div className="nav__banner">
+        <div className="container flex h-full items-center justify-between gap-6">
+          <p className="flex items-center gap-4">
+            <span className="chip chip--person" role="status">
+              Available for new opportunities
+            </span>
+            <span className="nav__place text-ink-3">Bengaluru, IN</span>
+          </p>
+          <ul className="nav__social items-center gap-5">
+            {SOCIAL_LINKS.map((s) => (
+              <li key={s.label}>
+                <a
+                  href={s.href}
+                  target={s.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  className="link"
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="active-nav-item"
-                      aria-hidden
-                      className="absolute inset-0 rounded-full bg-foreground/10 ring-1 ring-inset ring-foreground/10"
-                      transition={{ type: "spring", stiffness: 500, damping: 38 }}
-                    />
-                  )}
-                  <span className="relative z-10">{item.label}</span>
-                </button>
+                  {s.label}
+                </a>
               </li>
-            );
-          })}
-        </ul>
+            ))}
+          </ul>
+        </div>
+      </div>
 
-        <div className="flex items-center gap-2">
-          <a
-            href={RESUME_URL}
-            download
-            className="hidden rounded-full px-4 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground md:inline-block"
-          >
-            Resume
-          </a>
+      <div className="nav__bar">
+        <nav
+          aria-label="Primary"
+          className="container flex h-full items-center justify-between gap-6"
+        >
           <button
             type="button"
-            onClick={() => scrollToSection("contact")}
-            className="group inline-flex items-center gap-1 rounded-full bg-foreground px-4 py-2 text-sm font-semibold text-background transition-transform hover:scale-[1.03]"
+            onClick={() => scrollToSection("home")}
+            className="wordmark"
+            aria-label="Go to top"
           >
-            Get in touch
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            rishav<span className="wordmark__tld">.dev</span>
           </button>
-        </div>
-      </nav>
+
+          <ul className="hidden items-center gap-2 min-[960px]:flex">
+            {NAV_ITEMS.slice(1).map((item) => {
+              const active = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    aria-current={active ? "page" : undefined}
+                    className="nav__link"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <a href={RESUME_URL} download className="nav__link">
+              Resume
+            </a>
+            <button
+              type="button"
+              onClick={() => scrollToSection("contact")}
+              className="btn"
+            >
+              Get in touch
+            </button>
+          </div>
+        </nav>
+      </div>
     </header>
   );
 }

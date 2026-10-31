@@ -46,16 +46,16 @@ export function Reveal({
 }
 
 interface SectionHeadingProps {
-  eyebrow: string;
+  /** Accepted for compatibility; not rendered. */
+  eyebrow?: string;
   title: ReactNode;
   subtitle?: ReactNode;
   align?: "left" | "center";
   className?: string;
 }
 
-/** Consistent eyebrow + large headline used to open each scene. */
+/** A section's head block: its heading and one line beneath. */
 export function SectionHeading({
-  eyebrow,
   title,
   subtitle,
   align = "left",
@@ -65,20 +65,9 @@ export function SectionHeading({
     align === "center" ? "mx-auto text-center items-center" : "items-start";
 
   return (
-    <Reveal
-      className={`flex max-w-3xl flex-col ${alignment} ${className}`}
-    >
-      <span className="text-xs font-semibold uppercase tracking-[0.35em] text-primary/80">
-        {eyebrow}
-      </span>
-      <h2 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-        {title}
-      </h2>
-      {subtitle && (
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-          {subtitle}
-        </p>
-      )}
+    <Reveal className={`flex flex-col ${alignment} ${className}`}>
+      <h2>{title}</h2>
+      {subtitle && <p className="lead mt-6 text-ink-2">{subtitle}</p>}
     </Reveal>
   );
 }

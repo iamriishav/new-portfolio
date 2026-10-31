@@ -1,78 +1,144 @@
 import type { Config } from "tailwindcss";
 
+// Every colour is a token from client/src/tokens.css; <alpha-value> keeps the
+// opacity modifiers the shadcn primitives use (bg-primary/90) working.
+const token = (name: string) =>
+  `color-mix(in oklab, var(${name}) calc(<alpha-value> * 100%), transparent)`;
+
 export default {
   darkMode: ["class"],
   content: ["./client/index.html", "./client/src/**/*.{js,jsx,ts,tsx}"],
+  corePlugins: {
+    container: false,
+  },
   theme: {
     extend: {
       fontFamily: {
-        sans: [
-          "-apple-system",
-          "BlinkMacSystemFont",
-          '"SF Pro Display"',
-          '"SF Pro Text"',
-          "Inter",
-          "system-ui",
-          "sans-serif",
-        ],
+        sans: ["var(--font-body)"],
+        display: ["var(--font-display)"],
+        mono: ["var(--font-outlier)"],
+      },
+      fontSize: {
+        display: ["var(--text-display)", { lineHeight: "1.02" }],
+        "display-s": ["var(--text-display-s)", { lineHeight: "1.05" }],
+        section: ["var(--text-section)", { lineHeight: "1.05" }],
+        title: ["var(--text-title)", { lineHeight: "1.2" }],
+        lead: ["var(--text-lead)", { lineHeight: "1.45" }],
+      },
+      letterSpacing: {
+        display: "var(--tracking-display)",
+      },
+      maxWidth: {
+        container: "var(--container)",
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "var(--radius-pill)",
+        sm: "calc(var(--radius-pill) - 2px)",
+        card: "var(--radius-card)",
+        pill: "var(--radius-pill)",
+      },
+      transitionTimingFunction: {
+        out: "var(--ease-out)",
+        in: "var(--ease-in)",
+        "in-out": "var(--ease-in-out)",
+      },
+      transitionDuration: {
+        micro: "var(--dur-micro)",
+        short: "var(--dur-short)",
+        long: "var(--dur-long)",
+      },
+      zIndex: {
+        raised: "var(--z-raised)",
+        sticky: "var(--z-sticky)",
+        "sticky-nav": "var(--z-sticky-nav)",
+        toast: "var(--z-toast)",
       },
       colors: {
-        background: "hsl(var(--background) / <alpha-value>)",
-        foreground: "hsl(var(--foreground) / <alpha-value>)",
+        // Console's own names. Its --color-accent and --color-muted are
+        // exposed as signal and ink-3 so they don't collide with shadcn's
+        // accent (a hover surface) and muted (a quiet background).
+        paper: {
+          DEFAULT: token("--color-paper"),
+          2: token("--color-paper-2"),
+          3: token("--color-paper-3"),
+        },
+        ink: {
+          DEFAULT: token("--color-ink"),
+          2: token("--color-ink-2"),
+          3: token("--color-muted"),
+        },
+        rule: {
+          DEFAULT: token("--color-rule"),
+          2: token("--color-rule-2"),
+        },
+        signal: {
+          DEFAULT: token("--color-accent"),
+          ink: token("--color-accent-ink"),
+          soft: token("--color-accent-soft"),
+        },
+        cool: {
+          DEFAULT: token("--color-cool"),
+          soft: token("--color-cool-soft"),
+        },
+        ok: {
+          DEFAULT: token("--color-ok"),
+          soft: token("--color-ok-soft"),
+        },
+        bad: {
+          DEFAULT: token("--color-bad"),
+          soft: token("--color-bad-soft"),
+        },
+        // shadcn's names, pointed at the same tokens in index.css.
+        background: token("--background"),
+        foreground: token("--foreground"),
         card: {
-          DEFAULT: "hsl(var(--card) / <alpha-value>)",
-          foreground: "hsl(var(--card-foreground) / <alpha-value>)",
+          DEFAULT: token("--card"),
+          foreground: token("--card-foreground"),
         },
         popover: {
-          DEFAULT: "hsl(var(--popover) / <alpha-value>)",
-          foreground: "hsl(var(--popover-foreground) / <alpha-value>)",
+          DEFAULT: token("--popover"),
+          foreground: token("--popover-foreground"),
         },
         primary: {
-          DEFAULT: "hsl(var(--primary) / <alpha-value>)",
-          foreground: "hsl(var(--primary-foreground) / <alpha-value>)",
+          DEFAULT: token("--primary"),
+          foreground: token("--primary-foreground"),
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary) / <alpha-value>)",
-          foreground: "hsl(var(--secondary-foreground) / <alpha-value>)",
+          DEFAULT: token("--secondary"),
+          foreground: token("--secondary-foreground"),
         },
         muted: {
-          DEFAULT: "hsl(var(--muted) / <alpha-value>)",
-          foreground: "hsl(var(--muted-foreground) / <alpha-value>)",
+          DEFAULT: token("--muted"),
+          foreground: token("--muted-foreground"),
         },
         accent: {
-          DEFAULT: "hsl(var(--accent) / <alpha-value>)",
-          foreground: "hsl(var(--accent-foreground) / <alpha-value>)",
+          DEFAULT: token("--accent"),
+          foreground: token("--accent-foreground"),
         },
         destructive: {
-          DEFAULT: "hsl(var(--destructive) / <alpha-value>)",
-          foreground: "hsl(var(--destructive-foreground) / <alpha-value>)",
+          DEFAULT: token("--destructive"),
+          foreground: token("--destructive-foreground"),
         },
-        border: "hsl(var(--border) / <alpha-value>)",
-        input: "hsl(var(--input) / <alpha-value>)",
-        ring: "hsl(var(--ring) / <alpha-value>)",
+        border: token("--border"),
+        input: token("--input"),
+        ring: token("--ring"),
         chart: {
-          "1": "hsl(var(--chart-1) / <alpha-value>)",
-          "2": "hsl(var(--chart-2) / <alpha-value>)",
-          "3": "hsl(var(--chart-3) / <alpha-value>)",
-          "4": "hsl(var(--chart-4) / <alpha-value>)",
-          "5": "hsl(var(--chart-5) / <alpha-value>)",
+          "1": token("--chart-1"),
+          "2": token("--chart-2"),
+          "3": token("--chart-3"),
+          "4": token("--chart-4"),
+          "5": token("--chart-5"),
         },
         sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background) / <alpha-value>)",
-          foreground: "hsl(var(--sidebar-foreground) / <alpha-value>)",
-          primary: "hsl(var(--sidebar-primary) / <alpha-value>)",
-          "primary-foreground":
-            "hsl(var(--sidebar-primary-foreground) / <alpha-value>)",
-          accent: "hsl(var(--sidebar-accent) / <alpha-value>)",
-          "accent-foreground":
-            "hsl(var(--sidebar-accent-foreground) / <alpha-value>)",
-          border: "hsl(var(--sidebar-border) / <alpha-value>)",
-          ring: "hsl(var(--sidebar-ring) / <alpha-value>)",
+          DEFAULT: token("--sidebar-background"),
+          foreground: token("--sidebar-foreground"),
+          primary: token("--sidebar-primary"),
+          "primary-foreground": token("--sidebar-primary-foreground"),
+          accent: token("--sidebar-accent"),
+          "accent-foreground": token("--sidebar-accent-foreground"),
+          border: token("--sidebar-border"),
+          ring: token("--sidebar-ring"),
         },
       },
       keyframes: {

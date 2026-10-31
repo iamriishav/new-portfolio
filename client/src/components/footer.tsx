@@ -1,4 +1,3 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { Linkedin, Github, Mail, ArrowUp, Heart } from "lucide-react";
 import { useState, useEffect } from "react";
 
@@ -59,119 +58,106 @@ export default function Footer() {
   const dashoffset = circumference * (1 - progress);
 
   return (
-    <footer className="relative border-t border-border bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
-          <div>
-            <p className="text-xl font-semibold tracking-tight">
-              <span className="text-foreground">rishav</span>
-              <span className="text-gradient">.dev</span>
-            </p>
-            <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-              Senior Quality Engineer building automation, test frameworks, and
-              tooling that keeps shipping software easy.
-            </p>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Quick links
-            </p>
-            <ul className="mt-4 grid grid-cols-2 gap-2 text-sm">
-              {QUICK_LINKS.map((link) => (
-                <li key={link.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollTo(link.id)}
-                    className="text-muted-foreground transition hover:text-foreground"
-                  >
-                    {link.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-              Online
-            </p>
-            <div className="mt-4 flex gap-2">
-              {SOCIAL.map((s) => (
-                <a
-                  key={s.label}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border border-border bg-secondary text-foreground transition hover:-translate-y-0.5 hover:border-foreground/40"
-                >
-                  <s.icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-            <p className="mt-6 text-xs text-muted-foreground">
-              Bengaluru, IN · Open to new opportunities
-            </p>
-          </div>
+    <footer className="border-t border-rule">
+      <div className="container grid grid-cols-1 gap-12 py-16 min-[960px]:grid-cols-12">
+        <div className="min-[960px]:col-span-7">
+          <p className="wordmark">
+            rishav<span className="wordmark__tld">.dev</span>
+          </p>
+          <p className="measure mt-4 text-ink-2">
+            Senior Quality Engineer building automation, test frameworks, and
+            tooling that keeps shipping software easy. Bengaluru, IN. Open to
+            new opportunities.
+          </p>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row">
-          <p>© {new Date().getFullYear()} Rishav Kumar Rajak. All rights reserved.</p>
+        <nav
+          aria-label="Footer"
+          className="min-[960px]:col-span-2 min-[960px]:col-start-9"
+        >
+          <p className="text-sm text-ink-3">Quick links</p>
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 min-[960px]:grid-cols-1">
+            {QUICK_LINKS.map((link) => (
+              <li key={link.id}>
+                <button
+                  type="button"
+                  onClick={() => scrollTo(link.id)}
+                  className="nav__link px-0"
+                >
+                  {link.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="min-[960px]:col-span-2 min-[960px]:col-start-11">
+          <p className="text-sm text-ink-3">Online</p>
+          <div className="mt-3 flex gap-2">
+            {SOCIAL.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={s.label}
+                className="icon-link"
+              >
+                <s.icon aria-hidden />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="container">
+        <div className="flex flex-col gap-2 border-t border-rule py-6 text-sm text-ink-3 sm:flex-row sm:justify-between sm:pr-20">
+          <p>© {new Date().getFullYear()} Rishav Kumar Rajak.</p>
           <p className="inline-flex items-center gap-1.5">
-            <span>Made with</span>
-            <Heart
-              className="h-3.5 w-3.5 fill-current text-red-500 animate-pulse"
-              aria-hidden
-            />
-            <span>and lots of coffee &#9749;</span>
+            Made with
+            <Heart className="h-3.5 w-3.5 text-ink-2" role="img" aria-label="love" />
+            and lots of coffee.
           </p>
         </div>
       </div>
 
-      <AnimatePresence>
-        {showScrollTop && (
-          <motion.button
-            initial={{ opacity: 0, scale: 0.85 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.85 }}
-            whileHover={{ y: -2 }}
-            onClick={() =>
-              window.scrollTo({ top: 0, behavior: "smooth" })
-            }
-            aria-label="Scroll to top"
-            className="glass fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-xl"
+      {showScrollTop && (
+        <button
+          type="button"
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: "smooth" })
+          }
+          aria-label="Scroll to top"
+          className="to-top"
+        >
+          <svg
+            viewBox="0 0 48 48"
+            className="absolute inset-0 h-full w-full -rotate-90"
+            aria-hidden
           >
-            <svg
-              viewBox="0 0 48 48"
-              className="absolute inset-0 h-full w-full -rotate-90"
-              aria-hidden
-            >
-              <circle
-                cx="24"
-                cy="24"
-                r={radius}
-                fill="none"
-                className="stroke-border"
-                strokeWidth="3"
-              />
-              <circle
-                cx="24"
-                cy="24"
-                r={radius}
-                fill="none"
-                className="stroke-foreground"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeDasharray={circumference}
-                strokeDashoffset={dashoffset}
-                style={{ transition: "stroke-dashoffset 0.2s linear" }}
-              />
-            </svg>
-            <ArrowUp className="relative h-4 w-4 text-foreground" />
-          </motion.button>
-        )}
-      </AnimatePresence>
+            <circle
+              cx="24"
+              cy="24"
+              r={radius}
+              fill="none"
+              className="to-top__track"
+              strokeWidth="2"
+            />
+            <circle
+              cx="24"
+              cy="24"
+              r={radius}
+              fill="none"
+              className="to-top__value"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={circumference}
+              strokeDashoffset={dashoffset}
+            />
+          </svg>
+          <ArrowUp className="relative h-4 w-4" aria-hidden />
+        </button>
+      )}
     </footer>
   );
 }
